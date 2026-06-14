@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NextWave PR Media — Build Authority. Gain Trust. Attract Premium Clients.</title>
+<meta name="description" content="We help astrologers, spiritual leaders, coaches, consultants and business experts grow their authority through podcasts, PR, personal branding and Google visibility." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --ink:#0b0f1a;
+    --paper:#f6f3ec;
+    --gold:#2b4eff;
+    --gold-soft:#dbe3ff;
+    --line: rgba(11,15,26,0.12);
+    --muted:#5b5b58;
+    --maxw: 1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', serif;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,236,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 24px;}
+  .logo{font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem; letter-spacing:-0.01em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex; gap:32px; font-size:0.92rem; font-weight:500;}
+  .nav-links a{position:relative; padding-bottom:4px; transition:color .2s;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); padding:11px 22px; border-radius:2px;
+    font-size:0.88rem; font-weight:600; letter-spacing:.02em; transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--gold);}
+  .menu-toggle{display:none; font-size:1.4rem; cursor:pointer; background:none; border:none; color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:center;
+    overflow:hidden;
+    padding:140px 0 80px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(200,155,60,0.18), transparent 45%),
+      repeating-linear-gradient(90deg, rgba(11,15,26,0.035) 0 1px, transparent 1px 120px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:64px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.78rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; margin-bottom:28px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.8vw, 4.6rem);
+    font-weight:600; line-height:1.08; letter-spacing:-0.015em;
+    margin-bottom:28px;
+  }
+  .hero h1 em{font-style:italic; font-weight:300; color:var(--gold);}
+  .hero p{font-size:1.08rem; color:var(--muted); max-width:520px; margin-bottom:40px;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    padding:16px 34px; font-weight:600; font-size:0.92rem; border-radius:2px;
+    display:inline-flex; align-items:center; gap:10px; transition:all .25s;
+    letter-spacing:.01em; border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--gold); color:var(--ink); transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  /* Hero side panel — masthead stack */
+  .masthead{
+    position:relative;
+    border:1px solid var(--line);
+    background:#fff;
+    padding:32px 28px;
+    box-shadow: 8px 8px 0 var(--gold-soft);
+  }
+  .masthead h4{font-size:0.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; font-family:'Inter',sans-serif; font-weight:600;}
+  .masthead ul{list-style:none;}
+  .masthead li{
+    display:flex; align-items:baseline; gap:14px;
+    padding:14px 0; border-top:1px solid var(--line); font-size:1.02rem; font-weight:500;
+  }
+  .masthead li:first-of-type{border-top:none;}
+  .masthead li .num{font-family:'Fraunces', serif; font-size:0.85rem; color:var(--gold); font-weight:600; min-width:22px;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:100px 0;}
+  .section-alt{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .head{margin-bottom:64px; max-width:640px;}
+  .head .eyebrow{margin-bottom:18px;}
+  .head h2{font-size:clamp(2rem, 4vw, 2.8rem); font-weight:600; letter-spacing:-0.01em;}
+  .head p{color:var(--muted); margin-top:16px; font-size:1.02rem;}
+  .head.center{margin:0 auto 64px; text-align:center;}
+  .head.center .eyebrow::before{display:none;}
+
+  /* ---------- WHY GRID ---------- */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .why-card{background:var(--paper); padding:38px 28px; transition:background .25s;}
+  .section-alt .why-card{background:#fff;}
+  .why-card:hover{background:var(--gold-soft);}
+  .why-card i{font-size:1.6rem; color:var(--gold); margin-bottom:20px; display:block;}
+  .why-card h3{font-size:1.08rem; font-weight:600; margin-bottom:10px; font-family:'Inter',sans-serif;}
+  .why-card p{font-size:0.92rem; color:var(--muted);}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .service-card{
+    border:1px solid var(--line); padding:36px 30px; background:#fff;
+    transition:transform .25s, box-shadow .25s; position:relative;
+  }
+  .service-card:hover{transform:translateY(-6px); box-shadow:0 16px 40px rgba(11,15,26,0.08);}
+  .service-card i{font-size:1.5rem; color:var(--gold); margin-bottom:18px; display:block;}
+  .service-card h3{font-size:1.25rem; font-weight:600; margin-bottom:10px;}
+  .service-card p{color:var(--muted); font-size:0.95rem;}
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .portfolio-card{border:1px solid var(--line); background:#fff; overflow:hidden; transition:box-shadow .25s;}
+  .portfolio-card:hover{box-shadow:0 16px 40px rgba(11,15,26,0.1);}
+  .portfolio-img{height:200px; overflow:hidden; position:relative;}
+  .portfolio-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s;}
+  .portfolio-card:hover .portfolio-img img{transform:scale(1.08);}
+  .portfolio-body{padding:24px;}
+  .portfolio-body h3{font-size:1.15rem; font-weight:600; margin-bottom:8px;}
+  .portfolio-body p{font-size:0.88rem; color:var(--muted); margin-bottom:18px;}
+  .portfolio-link{
+    display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600;
+    color:var(--ink); border-bottom:1px solid var(--gold); padding-bottom:3px; transition:gap .2s;
+  }
+  .portfolio-link:hover{gap:14px; color:var(--gold);}
+
+  /* ---------- RESULTS BAND ---------- */
+  .results{background:var(--ink); color:var(--paper); padding:90px 0;}
+  .results .head h2{color:var(--paper);}
+  .results .head p{color:rgba(246,243,236,0.6);}
+  .results .eyebrow{color:rgba(246,243,236,0.5);}
+  .results .eyebrow::before{background:var(--gold);}
+  .results-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(246,243,236,0.12);}
+  .result-card{padding:36px 24px; text-align:center;}
+  .result-card h3{font-size:clamp(2.2rem,4vw,3.2rem); color:var(--gold); font-weight:600;}
+  .result-card p{margin-top:10px; font-size:0.92rem; color:rgba(246,243,236,0.65); letter-spacing:.04em;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .story-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .story-card{
+    background:#fff; border:1px solid var(--line); padding:38px 32px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .story-top{display:flex; align-items:center; gap:14px; margin-bottom:24px;}
+  .story-icon{
+    width:48px; height:48px; border-radius:50%; background:var(--gold-soft); color:var(--gold);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+  }
+  .story-top h3{font-size:1.05rem; font-weight:600; font-family:'Inter',sans-serif;}
+  .story-top span{font-size:0.82rem; color:var(--muted);}
+  .story-metric{
+    font-family:'Fraunces',serif; font-size:2.6rem; font-weight:600; color:var(--gold);
+    line-height:1; margin-bottom:6px;
+  }
+  .story-label{font-size:0.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:20px;}
+  .story-card p.story-text{color:var(--ink); font-size:0.96rem; border-top:1px solid var(--line); padding-top:20px; margin-top:auto;}
+  .story-person{font-size:0.85rem; color:var(--muted); margin-top:14px;}
+  .story-person strong{color:var(--ink);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 4px; font-size:1.05rem; font-weight:500; font-family:'Inter',sans-serif; color:var(--ink);
+  }
+  .faq-q i{color:var(--gold); transition:transform .3s; font-size:0.9rem;}
+  .faq-item.active .faq-q i{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{padding:0 4px 24px; color:var(--muted); max-width:620px; font-size:0.96rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start;}
+  .contact-info h2{font-size:clamp(2rem,4vw,2.6rem); margin-bottom:20px;}
+  .contact-info p{color:var(--muted); margin-bottom:32px; max-width:420px;}
+  .contact-detail{display:flex; align-items:center; gap:16px; margin-bottom:18px; font-size:0.96rem;}
+  .contact-detail i{color:var(--gold); font-size:1.1rem; width:24px;}
+  form{display:flex; flex-direction:column; gap:18px;}
+  .field-row{display:flex; gap:18px;}
+  .field-row > *{flex:1;}
+  label{font-size:0.82rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px;}
+  input, textarea{
+    width:100%; padding:15px 16px; border:1px solid var(--line); background:#fff;
+    font-family:'Inter',sans-serif; font-size:0.96rem; color:var(--ink); transition:border-color .2s;
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--gold);}
+  textarea{resize:vertical; min-height:120px;}
+  .form-status{font-size:0.9rem; padding:14px 16px; border:1px solid var(--line); display:none;}
+  .form-status.success{display:block; background:#f0ead8; border-color:var(--gold); color:var(--ink);}
+  .form-status.error{display:block; background:#fbeaea; border-color:#c0392b; color:#7a2118;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(246,243,236,0.6); padding:50px 0 30px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; padding-bottom:30px; border-bottom:1px solid rgba(246,243,236,0.1);}
+  .footer-grid .logo{color:var(--paper);}
+  .footer-links{display:flex; gap:28px; font-size:0.9rem;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-bottom{padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.82rem;}
+
+  /* ---------- WHATSAPP FAB ---------- */
+  .whatsapp-fab{
+    position:fixed; bottom:28px; right:28px; z-index:60;
+    width:60px; height:60px; border-radius:50%;
+    background:#25D366; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.7rem; box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    transition:transform .25s;
+  }
+  .whatsapp-fab:hover{transform:scale(1.1);}
+  .whatsapp-fab::after{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    border:2px solid #25D366; animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(1); opacity:.7;}
+    100%{transform:scale(1.6); opacity:0;}
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .masthead{order:-1; box-shadow:6px 6px 0 var(--gold-soft);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .results-grid{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr; gap:48px;}
+  }
+  @media (max-width: 720px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .why-grid, .services-grid, .portfolio-grid, .results-grid{grid-template-columns:1fr;}
+    .hero{padding-top:110px;}
+    .field-row{flex-direction:column;}
+    .footer-grid, .footer-bottom{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">NextWave<span>PR</span></a>
+    <div class="nav-links">
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow">NextWave PR Media</div>
+      <h1>Build authority.<br>Gain trust.<br><em>Attract premium clients.</em></h1>
+      <p>We help astrologers, spiritual leaders, coaches, consultants and business experts grow their authority through podcasts, PR, personal branding and Google visibility.</p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn btn-primary">View Portfolio <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-ghost">Book Consultation</a>
+      </div>
+    </div>
+    <div class="masthead reveal in">
+      <h4>What you get</h4>
+      <ul>
+        <li><span class="num">01</span> 300+ premium news features</li>
+        <li><span class="num">02</span> Podcast placements</li>
+        <li><span class="num">03</span> Google search presence</li>
+        <li><span class="num">04</span> Personal brand strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Why NextWave</div>
+      <h2>The authority stack that earns trust before you say a word</h2>
+      <p>Every placement, feature and profile works together to build a presence that makes potential clients feel like they already know you.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><i class="fa-solid fa-newspaper"></i><h3>300+ Premium News Websites</h3><p>Bylines and features on trusted national and niche publications.</p></div>
+      <div class="why-card reveal"><i class="fa-solid fa-microphone"></i><h3>Podcast Features</h3><p>Guest spots on shows your future clients already listen to.</p></div>
+      <div class="why-card reveal"><i class="fa-brands fa-google"></i><h3>Google Presence</h3><p>Own the first page when someone searches your name or brand.</p></div>
+      <div class="why-card reveal"><i class="fa-solid fa-star"></i><h3>Personal Branding</h3><p>A consistent identity that signals expertise across every touchpoint.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section section-alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Our Services</div>
+      <h2>Everything needed to be found, trusted and chosen</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><i class="fa-solid fa-newspaper"></i><h3>PR Publications</h3><p>Get featured across our network of 300+ news and media websites.</p></div>
+      <div class="service-card reveal"><i class="fa-solid fa-podcast"></i><h3>Podcast Placements</h3><p>We pitch, book and prep you for podcast interviews in your niche.</p></div>
+      <div class="service-card reveal"><i class="fa-brands fa-instagram"></i><h3>Instagram Growth</h3><p>Organic growth strategy to build a real, engaged following.</p></div>
+      <div class="service-card reveal"><i class="fa-solid fa-magnifying-glass"></i><h3>Google Presence</h3><p>SEO-driven content and listings so you rank when people search.</p></div>
+      <div class="service-card reveal"><i class="fa-solid fa-book-open"></i><h3>Business Magazine Features</h3><p>Editorial coverage in business and lifestyle magazines.</p></div>
+      <div class="service-card reveal"><i class="fa-solid fa-id-badge"></i><h3>Personal Branding</h3><p>Positioning, story and visuals that make your expertise obvious.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Portfolio &amp; Samples</div>
+      <h2>Real campaigns, real placements</h2>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1598257006458-087169a1f08d?w=900&q=80" alt="UGC Ads"></div>
+        <div class="portfolio-body">
+          <h3>UGC Ads</h3>
+          <p>High-converting content created by real creators.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/10IeuRmGFiUjHahi7z8hjgsDU_2NZ5guY?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=900&q=80" alt="Podcast"></div>
+        <div class="portfolio-body">
+          <h3>Podcast</h3>
+          <p>Featured placements on top-ranking shows.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1KOSGl-u4-hkxpH-KnUC3_7ikogNkMXhk?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=900&q=80" alt="Instagram Growth"></div>
+        <div class="portfolio-body">
+          <h3>Instagram Growth</h3>
+          <p>Organic reach and follower growth strategies.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1xysnKOwkYIkp2EfbxD1_Gh7CcHNMMsjp?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=900&q=80" alt="Google Presence"></div>
+        <div class="portfolio-body">
+          <h3>Google Presence</h3>
+          <p>Top-of-search visibility for your name and brand.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1mXE2WLeMLtDnJG2baq6jrepyAraltcHF?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&q=80" alt="300+ Websites PR"></div>
+        <div class="portfolio-body">
+          <h3>300+ Websites PR</h3>
+          <p>Press coverage across major news platforms.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1ZNbxFfsamELyE868y2ki4W0fMx-eTadw?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1586339949916-3e9457bef6d3?w=900&q=80" alt="Business Magazine"></div>
+        <div class="portfolio-body">
+          <h3>Business Magazine</h3>
+          <p>Feature stories in leading business publications.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1kTh8eIv-ZJobEZZbJXAWv2jpazNEUFTV?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80" alt="Case Study"></div>
+        <div class="portfolio-body">
+          <h3>Case Study</h3>
+          <p>Real results from real client campaigns.</p>
+          <a class="portfolio-link" href="https://drive.google.com/file/d/1YSNyuqdfp9hUJR9YI330oQ-eN0a-MdDy/view?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&q=80" alt="All In One"></div>
+        <div class="portfolio-body">
+          <h3>All In One</h3>
+          <p>Complete authority-building package overview.</p>
+          <a class="portfolio-link" href="https://drive.google.com/drive/folders/1IrQGa5w5nXp5wGuerH4uT6KsnoUS92ro?usp=drive_link" target="_blank" rel="noopener">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Results That Matter</div>
+      <h2>Numbers that build confidence at a glance</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card reveal"><h3>300+</h3><p>MEDIA WEBSITES</p></div>
+      <div class="result-card reveal"><h3>100+</h3><p>BRANDS SUPPORTED</p></div>
+      <div class="result-card reveal"><h3>24/7</h3><p>VISIBILITY</p></div>
+      <div class="result-card reveal"><h3>Premium</h3><p>AUTHORITY BUILDING</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="testimonials" class="section">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-left:auto; margin-right:auto;">
+      <div class="eyebrow">Success Stories</div>
+      <h2>What our clients have built</h2>
+    </div>
+    <div class="story-grid">
+
+      <div class="story-card reveal">
+        <div class="story-top">
+          <div class="story-icon"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <h3>Astrologer</h3>
+            <span>Personal Branding + Instagram Growth</span>
+          </div>
+        </div>
+        <div class="story-metric">1.2M+</div>
+        <div class="story-label">Followers gained</div>
+        <p class="story-text">Went from a small local following to over a million on Instagram, with consultation bookings now full for weeks ahead.</p>
+        <div class="story-person"><strong>Priya K.</strong> — Vedic Astrologer, Jaipur</div>
+      </div>
+
+      <div class="story-card reveal">
+        <div class="story-top">
+          <div class="story-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <div>
+            <h3>Business Coach</h3>
+            <span>PR Publications + Podcast Placements</span>
+          </div>
+        </div>
+        <div class="story-metric">3.5x</div>
+        <div class="story-label">Revenue growth in 6 months</div>
+        <p class="story-text">Featured across 40+ news websites and 12 podcasts, turning cold outreach into inbound leads from clients who already trusted his name.</p>
+        <div class="story-person"><strong>David R.</strong> — Business &amp; Leadership Coach, Delhi</div>
+      </div>
+
+      <div class="story-card reveal">
+        <div class="story-top">
+          <div class="story-icon"><i class="fa-solid fa-building"></i></div>
+          <div>
+            <h3>Real Estate Owner</h3>
+            <span>Google Presence + Business Magazine Feature</span>
+          </div>
+        </div>
+        <div class="story-metric">₹40Cr+</div>
+        <div class="story-label">Property sales influenced</div>
+        <p class="story-text">A top-of-search Google presence and a business magazine feature gave buyers instant confidence before the first call.</p>
+        <div class="story-person"><strong>Arjun M.</strong> — Real Estate Developer, Mumbai</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section section-alt">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-left:auto; margin-right:auto;">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">How long does PR take?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Most campaigns show initial placements within 2–4 weeks, with full results building over 1–3 months depending on scope.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Do you work with astrologers?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Yes — we specialise in helping astrologers, spiritual leaders and coaches build mainstream credibility and visibility.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Do you provide podcast placements?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Absolutely. We match you with relevant podcasts and handle outreach, scheduling and prep.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Can you build personal branding from scratch?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a"><p>Yes, we offer full personal branding packages including positioning, content strategy and visual identity.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's build your authority</h2>
+      <p>Tell us about your brand and we'll get back to you with a plan tailored to your goals.</p>
+      <div class="contact-detail"><i class="fa-brands fa-whatsapp"></i> +91 83407 27566</div>
+      <div class="contact-detail"><i class="fa-solid fa-envelope"></i> hello@nextwaveprmedia.com</div>
+      <div class="contact-detail"><i class="fa-solid fa-clock"></i> Mon – Sat, 10am – 7pm IST</div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm">
+        <div class="field-row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your brand" required></textarea>
+        </div>
+        <div id="formStatus" class="form-status"></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Send Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#" class="logo">NextWave<span>PR</span></a>
+      <div class="footer-links">
+        <a href="#why">Why Us</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NextWave PR Media. All rights reserved.</span>
+      <span>Built for authority, trust and visibility.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/918340727566" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('active');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('active');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const emailRe = /^\S+@\S+\.\S+$/;
+
+    if(!name || !email || !message){
+      status.textContent = 'Please fill in all fields.';
+      status.className = 'form-status error';
+      return;
+    }
+    if(!emailRe.test(email)){
+      status.textContent = 'Please enter a valid email address.';
+      status.className = 'form-status error';
+      return;
+    }
+    status.textContent = "Thanks! We've received your inquiry and will be in touch shortly.";
+    status.className = 'form-status success';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
